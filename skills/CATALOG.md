@@ -1,7 +1,7 @@
 # Skill Catalog
 
 
-13 active skills: four chip-family skills, two pod skills, two shared-protocol skills, two setup skills, one firmware-library skill, one bench-tool skill, and one read-only inspection skill.
+15 active skills: six chip-family skills, two pod skills, two shared-protocol skills, two setup skills, one firmware-library skill, one bench-tool skill, and one read-only inspection skill.
 
 Pick the skill that matches your board or pod — each one carries its chip compatibility, setup steps, safety notes, and the operations it supports.
 
@@ -27,7 +27,11 @@ Pick the skill that matches your board or pod — each one carries its chip comp
 
 - [Flash ESP32 (classic)](flash-esp32/SKILL.md) — original ESP32 boards: download mode, manifest flashing, and boot verify.
 
+- [Flash ESP32-S2](flash-esp32s2/SKILL.md) — S2 boards: native USB OTG flashing, download mode over the ROM USB console. Bench-unverified until a reviewer runs it on hardware.
+
 - [Flash ESP32-S3](flash-esp32s3/SKILL.md) — S3 boards with native USB: direct Web Serial flashing, no bridge chip needed.
+
+- [Flash ESP32-C3](flash-esp32c3/SKILL.md) — C3 boards: USB Serial/JTAG flashing, no bridge chip needed. Bench-unverified until a reviewer runs it on hardware.
 
 - [Flash ESP32-C5](flash-esp32c5/SKILL.md) — C5 boards including the ANT_3SP pod target: dual-band parts, guarded flash packet only.
 
