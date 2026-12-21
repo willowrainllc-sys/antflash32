@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AntFlash 32 — Flash an ESP32 from your browser</title>
+<meta name="description" content="AntFlash 32 is the Willow Rain web flasher for ESP32 boards and Ant 32 pods. Pick a package, connect over Web Serial, flash, and verify the boot.">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">ANT CORE · WILLOW RAIN COMPANY LLC</p>
+  <h1>ANTFLASH <span>32</span></h1>
+  <p class="lede">Flash an ESP32 from your browser. No installs, no drivers to hunt down, no command line.</p>
+  <p class="es">Programa un ESP32 desde tu navegador. Sin instalaciones, sin controladores, sin línea de comandos.</p>
+  <nav>
+    <a href="#catalog">Catalog</a>
+    <a href="#first-flash">First flash</a>
+    <a href="#safety">Safety</a>
+    <a href="https://github.com/willowrainllc-sys/antflash32">GitHub repo</a>
+  </nav>
+</header>
+
+<main>
+<section class="panel" id="how">
+  <h2>How it works</h2>
+  <p class="es">Cómo funciona</p>
+  <ol class="steps">
+    <li><strong>Load.</strong> The flasher loads the manifest for the package you pick — from the house catalog only, never from third-party flasher sites.</li>
+    <li><strong>Connect.</strong> Plug the board in over USB and pick its serial port. The panel reads the chip family from the silicon itself — never from the board label or your pick.</li>
+    <li><strong>Guard.</strong> The silicon family is compared against every build in the manifest. No matching build, no write. The guard reads the chip; it does not trust selections.</li>
+    <li><strong>Write.</strong> Each part is written at its manifest offset, with per-part progress.</li>
+    <li><strong>Verify.</strong> The board resets and the panel confirms the boot over the same serial session. The flash is not done until the boot check passes. A failed boot check sends you to your chip skill's recovery steps before anything else is attempted.</li>
+  </ol>
+  <p class="req"><strong>Requirements:</strong> a Chromium-based browser (Chrome, Edge, Brave) with Web Serial, served over HTTPS, and a USB <strong>data</strong> cable. Charge-only cables show no port. Boards: ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-C6 — confirm your exact chip with the chip-family skill for your board before flashing.</p>
+</section>
+
+<section class="panel" id="catalog">
+  <h2>Firmware catalog</h2>
+  <p class="es">Catálogo de firmware</p>
+  <p>79 manifests: 5 house + 12 Bit Pirate + 62 Super Library. The index of record is <a href="https://github.com/willowrainllc-sys/antflash32/blob/main/firmware/README.md"><code>firmware/README.md</code></a> in the repo. A package's display name is identical on its card, in its manifest, and in the app list — if a surface disagrees with the index, the surface is wrong.</p>
+  <p><strong>live slot</strong> — the manifest is wired and its binary seats from the house build pipeline. <strong>stub</strong> — cataloged, no binary seated yet; the flasher visibly labels stubs and refuses to write them. A stub seats only with its license text and attribution attached, per the project's terms. Cataloged is not bench-verified: a package earns a flash recommendation only after the house verify-flash plan runs it on real hardware.</p>
+  <div class="filters">
+    <label>Search <input id="f-search" type="search" placeholder="package or project"></label>
+    <label>Collection
+      <select id="f-collection">
+        <option value="">All</option><option value="house">House</option>
+        <option value="bitpirate">ESP32 Bit Pirate</option><option value="superlib">Super Library</option>
+      </select>
+    </label>
+    <label>Status
+      <select id="f-status"><option value="">All</option><option value="live">Live slot</option><option value="stub">Stub</option></select>
+    </label>
+    <label>Chip
+      <select id="f-chip">
+        <option value="">All</option><option>ESP32</option><option>ESP32-S2</option><option>ESP32-S3</option>
+        <option>ESP32-C3</option><option>ESP32-C5</option><option>ESP32-C6</option>
+      </select>
+    </label>
+  </div>
+  <p id="count" class="meta"></p>
+  <h3 class="collection">House packages</h3>
+  <p class="es">Paquetes de la casa — Willow Rain Company LLC</p>
+  <div class="grid" id="grid-house">
+      <article class="card" data-collection="house" data-status="live" data-chips="ESP32-S3 ESP32" data-search="ant pod firmware">
+        <header><h3>Ant Pod Firmware</h3><span class="badge live">LIVE SLOT</span></header>
+        <p class="meta">House · Willow Rain Company LLC · S3 / ESP32</p>
+        <ul class="manifests"><li><code>firmware/esp32-ant-esp32s3.json</code> · ESP32-S3</li><li><code>firmware/esp32-ant-esp32.json</code> · ESP32</li></ul>
+        <p>Manifest wired. The binary seats from the house build pipeline; install activates the moment it seats.</p>
+        
+            <div class="install-row" data-manifest="firmware/esp32-ant-esp32s3.json">
+              <esp-web-install-button manifest="firmware/esp32-ant-esp32s3.json">
+                <button slot="activate" class="install-btn">Install · ESP32-S3</button>
+                <span slot="unsupported" class="unsupported">Web Serial unavailable. Open this page in Chrome, Edge, or Brave on desktop.</span>
+                <span slot="not-allowed" class="unsupported">Web Serial needs HTTPS. Open the hosted flasher over https://.</span>
+              </esp-web-install-button>
+              <p class="seat-status">Checking manifest…</p>
+            </div>
+            <div class="install-row" data-manifest="firmware/esp32-ant-esp32.json">
+              <esp-web-install-button manifest="firmware/esp32-ant-esp32.json">
+                <button slot="activate" class="install-btn">Install · ESP32</button>
+                <span slot="unsupported" class="unsupported">Web Serial unavailable. Open this page in Chrome, Edge, or Brave on desktop.</span>
+                <span slot="not-allowed" class="unsupported">Web Serial needs HTTPS. Open the hosted flasher over https://.</span>
+              </esp-web-install-button>
+              <p class="seat-status">Checking manifest…</p>
+            </div><p class="note">Live slot: the manifest is wired and the install button activates as soon as the house build pipeline seats the binary. Until then the guard refuses the write — nothing is flashed.</p>
+      </article>
+      <article class="card" data-collection="house" data-status="stub" data-chips="ESP32-C5" data-search="ant_3sp packages">
+        <header><h3>ANT_3SP Packages</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">House · Willow Rain Company LLC · C5</p>
+        <ul class="manifests"><li><code>firmware/esp32-ant-esp32c5.json</code> · ESP32-C5</li></ul>
+        <p>No C5 binary until the house build seat produces it.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package. No install button until the binary seats with its license text.</p>
+      </article>
+      <article class="card" data-collection="house" data-status="stub" data-chips="ESP32-S3" data-search="anthony asi pod">
+        <header><h3>Anthony ASI Pod</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">House · Willow Rain Company LLC · S3</p>
+        <ul class="manifests"><li><code>firmware/anthony-asi-pod-esp32s3.json</code> · ESP32-S3</li></ul>
+        <p>Binary not yet published. The pod skill covers the target spec and seating checklist.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package. No install button until the binary seats with its license text.</p>
+      </article>
+      <article class="card" data-collection="house" data-status="stub" data-chips="ESP32-S3" data-search="sensor starter pack">
+        <header><h3>Sensor Starter Pack</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">House · Willow Rain Company LLC · S3</p>
+        <ul class="manifests"><li><code>firmware/sensor-starter-pack-esp32s3.json</code> · ESP32-S3</li></ul>
+        <p>Cataloged. Binary seats with its license text and attribution.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package. No install button until the binary seats with its license text.</p>
+      </article></div>
+  <h3 class="collection">ESP32 Bit Pirate</h3>
+  <p class="es">Herramientas de bus — MIT, geo-tp y colaboradores</p>
+  <div class="grid" id="grid-bitpirate">
+      <article class="card" data-collection="bitpirate" data-status="stub" data-chips="ESP32-S3 ESP32-C6" data-search="esp32 bit pirate">
+        <header><h3>ESP32 Bit Pirate</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">ESP32 Bit Pirate · MIT — geo-tp and contributors · S3 / C6</p>
+        <ul class="manifests"><li><code>firmware/bit-pirate-esp32s3.json</code> · ESP32-S3</li><li><code>firmware/bit-pirate-esp32c6.json</code> · ESP32-C6</li></ul>
+        <p>One build per board, every mode inside. All entries stub until binaries seat with the MIT license text and attribution.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="bitpirate" data-status="stub" data-chips="ESP32-S3 ESP32-C6" data-search="bit pirate bus interface">
+        <header><h3>Bit Pirate Bus Interface</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">ESP32 Bit Pirate · MIT — geo-tp and contributors · S3 / C6</p>
+        <ul class="manifests"><li><code>firmware/bit-pirate-bus-esp32s3.json</code> · ESP32-S3</li><li><code>firmware/bit-pirate-bus-esp32c6.json</code> · ESP32-C6</li></ul>
+        <p>One build per board, every mode inside. All entries stub until binaries seat with the MIT license text and attribution.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="bitpirate" data-status="stub" data-chips="ESP32-S3 ESP32-C6" data-search="bit pirate — wireless">
+        <header><h3>Bit Pirate — Wireless</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">ESP32 Bit Pirate · MIT — geo-tp and contributors · S3 / C6</p>
+        <ul class="manifests"><li><code>firmware/bit-pirate-wireless-esp32s3.json</code> · ESP32-S3</li><li><code>firmware/bit-pirate-wireless-esp32c6.json</code> · ESP32-C6</li></ul>
+        <p>One build per board, every mode inside. All entries stub until binaries seat with the MIT license text and attribution.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="bitpirate" data-status="stub" data-chips="ESP32-S3 ESP32-C6" data-search="bit pirate — modules &amp; chips">
+        <header><h3>Bit Pirate — Modules &amp; Chips</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">ESP32 Bit Pirate · MIT — geo-tp and contributors · S3 / C6</p>
+        <ul class="manifests"><li><code>firmware/bit-pirate-modules-esp32s3.json</code> · ESP32-S3</li><li><code>firmware/bit-pirate-modules-esp32c6.json</code> · ESP32-C6</li></ul>
+        <p>One build per board, every mode inside. All entries stub until binaries seat with the MIT license text and attribution.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="bitpirate" data-status="stub" data-chips="ESP32-S3 ESP32-C6" data-search="bit pirate — web tools">
+        <header><h3>Bit Pirate — Web Tools</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">ESP32 Bit Pirate · MIT — geo-tp and contributors · S3 / C6</p>
+        <ul class="manifests"><li><code>firmware/bit-pirate-webtools-esp32s3.json</code> · ESP32-S3</li><li><code>firmware/bit-pirate-webtools-esp32c6.json</code> · ESP32-C6</li></ul>
+        <p>One build per board, every mode inside. All entries stub until binaries seat with the MIT license text and attribution.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="bitpirate" data-status="stub" data-chips="ESP32-S3 ESP32-C6" data-search="bit pirate — automation">
+        <header><h3>Bit Pirate — Automation</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">ESP32 Bit Pirate · MIT — geo-tp and contributors · S3 / C6</p>
+        <ul class="manifests"><li><code>firmware/bit-pirate-automation-esp32s3.json</code> · ESP32-S3</li><li><code>firmware/bit-pirate-automation-esp32c6.json</code> · ESP32-C6</li></ul>
+        <p>One build per board, every mode inside. All entries stub until binaries seat with the MIT license text and attribution.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article></div>
+  <h3 class="collection">Super Library</h3>
+  <p class="es">Biblioteca abierta — 62 manifiestos, 14 proyectos</p>
+  <div class="grid" id="grid-superlib">
+      <article class="card" data-collection="superlib" data-status="stub" data-chips="ESP32 ESP32-S3 ESP32-C3 ESP32-C6" data-search="esphome">
+        <header><h3>ESPHome</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">Super Library · GPL-3.0 · ESP32 / S3 / C3 / C6</p>
+        <p>Cataloged from upstream release evidence. Binaries activate only when seated per the project terms — GPL entries carry the corresponding-source offer. Cataloged is not bench-verified.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="superlib" data-status="stub" data-chips="ESP32 ESP32-C2 ESP32-C3 ESP32-C5 ESP32-C6 ESP32-P4 ESP32-S2 ESP32-S3" data-search="tasmota">
+        <header><h3>Tasmota</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">Super Library · GPL-3.0 · ESP32 / C2 / C3 / C5 / C6 / P4 / S2 / S3</p>
+        <p>Cataloged from upstream release evidence. Binaries activate only when seated per the project terms — GPL entries carry the corresponding-source offer. Cataloged is not bench-verified.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="superlib" data-status="stub" data-chips="ESP32 ESP32-S2 ESP32-S3 ESP32-C3 ESP32-C6 ESP32-C2" data-search="espeasy">
+        <header><h3>ESPEasy</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">Super Library · GPL-3.0+ · ESP32 / S2 / S3 / C3 / C6 / C2</p>
+        <p>Cataloged from upstream release evidence. Binaries activate only when seated per the project terms — GPL entries carry the corresponding-source offer. Cataloged is not bench-verified.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="superlib" data-status="stub" data-chips="ESP32 ESP32-C3 ESP32-S3" data-search="openmqttgateway">
+        <header><h3>OpenMQTTGateway</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">Super Library · GPL-3.0 · ESP32 / C3 / S3</p>
+        <p>Cataloged from upstream release evidence. Binaries activate only when seated per the project terms — GPL entries carry the corresponding-source offer. Cataloged is not bench-verified.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="superlib" data-status="stub" data-chips="ESP32 ESP32-S2 ESP32-S3 ESP32-C3" data-search="wled">
+        <header><h3>WLED</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">Super Library · EUPL-1.2 · ESP32 / S2 / S3 / C3</p>
+        <p>Cataloged from upstream release evidence. Binaries activate only when seated per the project terms. Cataloged is not bench-verified.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="superlib" data-status="stub" data-chips="ESP32 ESP32-S2 ESP32-S3" data-search="retro-go">
+        <header><h3>Retro-Go</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">Super Library · GPL-2.0 · ESP32 / S2 / S3</p>
+        <p>Cataloged from upstream release evidence. Binaries activate only when seated per the project terms — GPL entries carry the corresponding-source offer. Cataloged is not bench-verified.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="superlib" data-status="stub" data-chips="ESP32 ESP32-S3" data-search="fujinet">
+        <header><h3>FujiNet</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">Super Library · GPL-3.0 · ESP32 / S3</p>
+        <p>Cataloged from upstream release evidence. Binaries activate only when seated per the project terms — GPL entries carry the corresponding-source offer. Cataloged is not bench-verified.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="superlib" data-status="stub" data-chips="ESP32-C3 ESP32-S3" data-search="crosspoint reader">
+        <header><h3>CrossPoint Reader</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">Super Library · MIT · C3 / S3</p>
+        <p>Cataloged from upstream release evidence. Binaries activate only when seated per the project terms. Cataloged is not bench-verified.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="superlib" data-status="stub" data-chips="ESP32 ESP32-S3 ESP32-C3 ESP32-C6" data-search="meshtastic">
+        <header><h3>Meshtastic</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">Super Library · GPL-3.0 · ESP32 / S3 / C3 / C6</p>
+        <p>Cataloged from upstream release evidence. Binaries activate only when seated per the project terms — GPL entries carry the corresponding-source offer. Cataloged is not bench-verified.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="superlib" data-status="stub" data-chips="ESP32 ESP32-C3" data-search="expresslrs">
+        <header><h3>ExpressLRS</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">Super Library · GPL-3.0 · ESP32 / C3</p>
+        <p>Cataloged from upstream release evidence. Binaries activate only when seated per the project terms — GPL entries carry the corresponding-source offer. Cataloged is not bench-verified.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="superlib" data-status="stub" data-chips="ESP32 ESP32-C2 ESP32-C3 ESP32-C5 ESP32-C6 ESP32-S2 ESP32-S3 ESP32-P4" data-search="micropython">
+        <header><h3>MicroPython</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">Super Library · MIT · ESP32 / C2 / C3 / C5 / C6 / S2 / S3 / P4</p>
+        <p>Cataloged from upstream release evidence. Binaries activate only when seated per the project terms. Cataloged is not bench-verified.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="superlib" data-status="stub" data-chips="ESP32 ESP32-S2 ESP32-S3 ESP32-C3" data-search="circuitpython">
+        <header><h3>CircuitPython</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">Super Library · MIT · ESP32 / S2 / S3 / C3</p>
+        <p>Cataloged from upstream release evidence. Binaries activate only when seated per the project terms. Cataloged is not bench-verified.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="superlib" data-status="stub" data-chips="ESP32 ESP32-S2 ESP32-C2 ESP32-C3 ESP32-C6 ESP32-C5" data-search="esp-at">
+        <header><h3>ESP-AT</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">Super Library · Espressif MIT · ESP32 / S2 / C2 / C3 / C6 / C5</p>
+        <p>Cataloged from upstream release evidence. Binaries activate only when seated per the project terms. Cataloged is not bench-verified.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article>
+      <article class="card" data-collection="superlib" data-status="stub" data-chips="ESP32 ESP32-C3 ESP32-C5 ESP32-C6 ESP32-S3 ESP32-P4" data-search="xiaozhi ai chatbot">
+        <header><h3>XiaoZhi AI Chatbot</h3><span class="badge stub">STUB</span></header>
+        <p class="meta">Super Library · MIT · ESP32 / C3 / C5 / C6 / S3 / P4</p>
+        <p>Cataloged from upstream release evidence. Binaries activate only when seated per the project terms. Cataloged is not bench-verified.</p>
+        <p class="refused">Stub: no binary seated yet. The flasher refuses this package.</p>
+      </article></div>
+</section>
+
+<section class="panel" id="first-flash">
+  <h2>First flash</h2>
+  <p class="es">Tu primera programación</p>
+  <ol class="steps">
+    <li><strong>Open the hosted flasher</strong> — this page — in Chrome, Edge, or Brave. Web Serial needs a Chromium-based browser and HTTPS.</li>
+    <li><strong>Pick your board family</strong> in the catalog filters. The family you pick arms the chip-family guard; the guard still reads the silicon and stops the flash on any mismatch.</li>
+    <li><strong>Connect.</strong> Plug the board in with a USB data cable, click Install on a live package, and pick the serial port.</li>
+    <li><strong>Identify.</strong> The panel reads the chip family from the silicon. If it does not match the package build, the flash stops here.</li>
+    <li><strong>Choose a package.</strong> Pick from the catalog. Labeled stubs are refused; they carry no seated binary yet.</li>
+    <li><strong>Flash.</strong> The panel writes the package at the manifest's offsets and shows progress per part. Keep the board powered and the cable seated for the whole write.</li>
+    <li><strong>Verify.</strong> The board reboots and the panel confirms the boot. If the boot check fails, follow your chip skill's recovery steps before trying anything else.</li>
+  </ol>
+  <p>The full walkthrough lives in the <a href="https://github.com/willowrainllc-sys/antflash32/blob/main/skills/antflash-first-flash/SKILL.md">antflash-first-flash skill</a>, and the protocol behind this page is the <a href="https://github.com/willowrainllc-sys/antflash32/blob/main/skills/antflash-web-serial/SKILL.md">antflash-web-serial skill</a>.</p>
+</section>
+
+<section class="panel" id="safety">
+  <h2>Safety</h2>
+  <p class="es">Seguridad</p>
+  <ul class="steps">
+    <li>Flash <strong>your own boards</strong>, on your own bench. Nothing here attacks other people's networks or devices.</li>
+    <li>Disconnect the board from load power before flashing. Power the board from USB only while you write.</li>
+    <li>Never flash a package whose chip family differs from the connected board. The guard enforces this; do not work around it. Any change that weakens the guard is a breaking change to the whole system.</li>
+    <li>Labeled stubs are refused — visibly, never written silently. Seating a binary without its license text is a catalog defect, not a shortcut.</li>
+    <li>Manifests load from the house catalog only. A manifest from outside the house catalog is never loaded, even if its format matches.</li>
+    <li>Serial is a single-owner resource: one flasher session per port, one board at a time per browser tab.</li>
+    <li>Keep the board powered and the cable seated for the whole write. A cable bump mid-write is the most common cause of a bad flash.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>AntFlash 32 · ANT_3SP · Ant 32 — designed and built by Willow Rain Company LLC. Rain or shine, we show up.</p>
+  <p class="es">Llueva o truene, llegamos.</p>
+  <p>
+    <a href="https://github.com/willowrainllc-sys/antflash32">GitHub repo</a> ·
+    <a href="https://github.com/willowrainllc-sys/antflash32/blob/main/COMMUNITY.md">COMMUNITY.md</a> ·
+    <a href="https://github.com/willowrainllc-sys/antflash32/blob/main/skills/CATALOG.md">Skill catalog</a> ·
+    <a href="https://github.com/willowrainllc-sys/antflash32/blob/main/firmware/README.md">Firmware index</a>
+  </p>
+  <p class="meta">An independent house project; not affiliated with Espressif or any upstream firmware project cataloged here. Flashing runs on esp-web-tools (Apache-2.0) over Web Serial.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
