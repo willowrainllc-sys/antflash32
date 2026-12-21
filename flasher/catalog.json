@@ -1,0 +1,246 @@
+{
+  "total": 79,
+  "collections": [
+    {
+      "name": "House",
+      "count": 5,
+      "packages": [
+        {
+          "name": "Ant Pod Firmware",
+          "status": "live slot",
+          "license": "Willow Rain Company LLC (house)",
+          "manifests": [
+            {
+              "file": "esp32-ant-esp32s3.json",
+              "chipFamily": "ESP32-S3"
+            },
+            {
+              "file": "esp32-ant-esp32.json",
+              "chipFamily": "ESP32"
+            }
+          ]
+        },
+        {
+          "name": "ANT_3SP Packages",
+          "status": "stub",
+          "license": "Willow Rain Company LLC (house)",
+          "manifests": [
+            {
+              "file": "esp32-ant-esp32c5.json",
+              "chipFamily": "ESP32-C5"
+            }
+          ]
+        },
+        {
+          "name": "Anthony ASI Pod",
+          "status": "stub",
+          "license": "Willow Rain Company LLC (house)",
+          "manifests": [
+            {
+              "file": "anthony-asi-pod-esp32s3.json",
+              "chipFamily": "ESP32-S3"
+            }
+          ]
+        },
+        {
+          "name": "Sensor Starter Pack",
+          "status": "stub",
+          "license": "Willow Rain Company LLC (house)",
+          "manifests": [
+            {
+              "file": "sensor-starter-pack-esp32s3.json",
+              "chipFamily": "ESP32-S3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ESP32 Bit Pirate",
+      "count": 12,
+      "packages": [
+        {
+          "name": "ESP32 Bit Pirate",
+          "status": "stub",
+          "license": "MIT \u2014 geo-tp and contributors",
+          "manifests": [
+            {
+              "file": "bit-pirate-esp32s3.json",
+              "chipFamily": "ESP32-S3"
+            },
+            {
+              "file": "bit-pirate-esp32c6.json",
+              "chipFamily": "ESP32-C6"
+            }
+          ]
+        },
+        {
+          "name": "Bit Pirate Bus Interface",
+          "status": "stub",
+          "license": "MIT \u2014 geo-tp and contributors",
+          "manifests": [
+            {
+              "file": "bit-pirate-bus-esp32s3.json",
+              "chipFamily": "ESP32-S3"
+            },
+            {
+              "file": "bit-pirate-bus-esp32c6.json",
+              "chipFamily": "ESP32-C6"
+            }
+          ]
+        },
+        {
+          "name": "Bit Pirate \u2014 Wireless",
+          "status": "stub",
+          "license": "MIT \u2014 geo-tp and contributors",
+          "manifests": [
+            {
+              "file": "bit-pirate-wireless-esp32s3.json",
+              "chipFamily": "ESP32-S3"
+            },
+            {
+              "file": "bit-pirate-wireless-esp32c6.json",
+              "chipFamily": "ESP32-C6"
+            }
+          ]
+        },
+        {
+          "name": "Bit Pirate \u2014 Modules & Chips",
+          "status": "stub",
+          "license": "MIT \u2014 geo-tp and contributors",
+          "manifests": [
+            {
+              "file": "bit-pirate-modules-esp32s3.json",
+              "chipFamily": "ESP32-S3"
+            },
+            {
+              "file": "bit-pirate-modules-esp32c6.json",
+              "chipFamily": "ESP32-C6"
+            }
+          ]
+        },
+        {
+          "name": "Bit Pirate \u2014 Web Tools",
+          "status": "stub",
+          "license": "MIT \u2014 geo-tp and contributors",
+          "manifests": [
+            {
+              "file": "bit-pirate-webtools-esp32s3.json",
+              "chipFamily": "ESP32-S3"
+            },
+            {
+              "file": "bit-pirate-webtools-esp32c6.json",
+              "chipFamily": "ESP32-C6"
+            }
+          ]
+        },
+        {
+          "name": "Bit Pirate \u2014 Automation",
+          "status": "stub",
+          "license": "MIT \u2014 geo-tp and contributors",
+          "manifests": [
+            {
+              "file": "bit-pirate-automation-esp32s3.json",
+              "chipFamily": "ESP32-S3"
+            },
+            {
+              "file": "bit-pirate-automation-esp32c6.json",
+              "chipFamily": "ESP32-C6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Super Library",
+      "count": 62,
+      "projects": [
+        {
+          "name": "ESPHome",
+          "status": "stub",
+          "license": "GPL-3.0",
+          "chips": "ESP32 / S3 / C3 / C6"
+        },
+        {
+          "name": "Tasmota",
+          "status": "stub",
+          "license": "GPL-3.0",
+          "chips": "ESP32 / C2 / C3 / C5 / C6 / P4 / S2 / S3"
+        },
+        {
+          "name": "ESPEasy",
+          "status": "stub",
+          "license": "GPL-3.0+",
+          "chips": "ESP32 / S2 / S3 / C3 / C6 / C2"
+        },
+        {
+          "name": "OpenMQTTGateway",
+          "status": "stub",
+          "license": "GPL-3.0",
+          "chips": "ESP32 / C3 / S3"
+        },
+        {
+          "name": "WLED",
+          "status": "stub",
+          "license": "EUPL-1.2",
+          "chips": "ESP32 / S2 / S3 / C3"
+        },
+        {
+          "name": "Retro-Go",
+          "status": "stub",
+          "license": "GPL-2.0",
+          "chips": "ESP32 / S2 / S3"
+        },
+        {
+          "name": "FujiNet",
+          "status": "stub",
+          "license": "GPL-3.0",
+          "chips": "ESP32 / S3"
+        },
+        {
+          "name": "CrossPoint Reader",
+          "status": "stub",
+          "license": "MIT",
+          "chips": "C3 / S3"
+        },
+        {
+          "name": "Meshtastic",
+          "status": "stub",
+          "license": "GPL-3.0",
+          "chips": "ESP32 / S3 / C3 / C6"
+        },
+        {
+          "name": "ExpressLRS",
+          "status": "stub",
+          "license": "GPL-3.0",
+          "chips": "ESP32 / C3"
+        },
+        {
+          "name": "MicroPython",
+          "status": "stub",
+          "license": "MIT",
+          "chips": "ESP32 / C2 / C3 / C5 / C6 / S2 / S3 / P4"
+        },
+        {
+          "name": "CircuitPython",
+          "status": "stub",
+          "license": "MIT",
+          "chips": "ESP32 / S2 / S3 / C3"
+        },
+        {
+          "name": "ESP-AT",
+          "status": "stub",
+          "license": "Espressif MIT",
+          "chips": "ESP32 / S2 / C2 / C3 / C6 / C5"
+        },
+        {
+          "name": "XiaoZhi AI Chatbot",
+          "status": "stub",
+          "license": "MIT",
+          "chips": "ESP32 / C3 / C5 / C6 / S3 / P4"
+        }
+      ],
+      "note": "62 manifests across 14 projects. Per-project manifest files seat with their binaries under firmware/."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Anthony ASI Pod",
+  "version": "unseated",
+  "stub": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": []
+    }
+  ],
+  "antflash": {
+    "collection": "House",
+    "license": "Willow Rain Company LLC (house)",
+    "catalogStatus": "stub",
+    "seating": "Replace this file when the binary seats: set stub to false, set the real version, and list parts with path and offset. The flasher refuses this package until then."
+  }
+}

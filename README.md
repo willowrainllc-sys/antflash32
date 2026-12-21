@@ -21,10 +21,11 @@ how each board and pod is set up, flashed, and safely operated.
    git clone https://github.com/willowrainllc-sys/antflash32.git
    ```
 
-2. **Open the flasher.** Serve the folder with any static file server and open
-   `flasher.html` — or use the hosted flasher on the AntFlash 32 site. Web
-   Serial needs a Chromium-based browser (Chrome, Edge, Brave) and a **data**
-   USB cable; charge-only cables will not show a port.
+2. **Open the flasher.** Use the hosted flasher at
+   [anthony-flash.vercel.app](https://anthony-flash.vercel.app) — or serve
+   this repo's `flasher/` folder with any static file server and open its
+   `index.html`. Web Serial needs a Chromium-based browser (Chrome, Edge,
+   Brave) and a **data** USB cable; charge-only cables will not show a port.
 
 3. **Flash.** Pick your board family, connect, choose a firmware package from
    the catalog, and flash. AntFlash checks the chip family before it writes a
@@ -39,6 +40,7 @@ and update with a `git pull`.
 |---|---|
 | `skills/` | The community skill library. Start with [`skills/CATALOG.md`](skills/CATALOG.md) — every skill is listed there by category. |
 | `firmware/` | The firmware catalog index: every package the flasher can serve, with license and status. |
+| `flasher/` | The hosted web flasher source: catalog, manifests, and the first-flash guide. Deployed at [anthony-flash.vercel.app](https://anthony-flash.vercel.app). |
 | `COMMUNITY.md` | How to contribute a skill of your own. |
 | `LICENSE` | MIT. Use it, fork it, build on it. |
 

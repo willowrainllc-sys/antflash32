@@ -17,9 +17,9 @@ first verified flash on a real board.
 
 ## Setup
 
-1. Clone the repo (see the root README) or open the hosted flasher.
-2. Open `flasher.html`. The panel loads firmware manifests from the house
-   catalog only.
+1. Open the hosted flasher at https://anthony-flash.vercel.app — or clone
+   the repo (see the root README) and serve the `flasher/` folder locally.
+2. The panel loads firmware manifests from the house catalog only.
 3. Pick your board family in the panel. The family you pick arms the
    chip-family guard.
 
