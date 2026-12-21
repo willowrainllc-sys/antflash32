@@ -15,7 +15,9 @@ verified.
 - Host side: Web Serial in a Chromium-based browser. No native helper, no
   driver install, no command-line tools.
 
-## The manifest
+## Setup
+
+### The manifest
 
 The flasher loads manifests from the house catalog only — never from
 third-party flasher sites. Standard manifest shape:
@@ -25,7 +27,7 @@ third-party flasher sites. Standard manifest shape:
 - `"stub": true` marks a package with no seated binary. The flasher refuses
   stubs visibly; it never writes one silently.
 
-## Protocol steps
+### Protocol steps
 
 1. **Load** the manifest for the chosen package.
 2. **Connect** over Web Serial and read the target's chip family from the

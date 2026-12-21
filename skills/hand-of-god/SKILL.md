@@ -26,6 +26,13 @@ across a desk.
   house mobile and tablet seats, and the Ant 32 pod fleet.
 - Transport: the house Tailscale mesh. No surface is exposed off-mesh.
 
+## Setup
+
+Reserved pending the spec. No setup procedure exists yet: surfaces join
+the house Tailscale mesh per Compatibility above, and the seating steps
+land here when the platform team's specification does. Until then this
+skill claims no working setup.
+
 ## Safety
 
 - Control is per-agent and attributable: every action rides one named

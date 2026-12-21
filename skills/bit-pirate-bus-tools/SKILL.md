@@ -16,15 +16,12 @@ attribution travel with the firmware, per its terms).
 - Bench targets: your own boards, modules, and chips — UART, SPI, I2C,
   and 1-Wire devices on your bench.
 
-## Supported operations
+## Setup
 
-- **UART** — serial console work, baud detection, bridge sessions.
-- **SPI** — flash chip identification, reads, and dumps of your own
-  chips (pair with the Flash Dump Inspector for read-only work).
-- **I2C** — bus scans and device probing on your own builds.
-- **1-Wire** — device enumeration on your own bus.
-- **Web tools** — the browser-side companions: hex view, dump inspection,
-  and file utilities from the house catalog.
+1. Flash the Bit Pirate package for your carrier from the firmware
+   catalog once its binary seats.
+2. Wire the bus per the target's datasheet voltages — the tool does not
+   forgive a 5 V signal into a 3.3 V bus.
 
 ## Safety
 
@@ -34,9 +31,12 @@ attribution travel with the firmware, per its terms).
   or cataloged as available operations, in any package, ever.
 - Wireless modes are for testing your own networks and your own devices.
 
-## Setup
+## Supported operations
 
-1. Flash the Bit Pirate package for your carrier from the firmware
-   catalog once its binary seats.
-2. Wire the bus per the target's datasheet voltages — the tool does not
-   forgive a 5 V signal into a 3.3 V bus.
+- **UART** — serial console work, baud detection, bridge sessions.
+- **SPI** — flash chip identification, reads, and dumps of your own
+  chips (pair with the Flash Dump Inspector for read-only work).
+- **I2C** — bus scans and device probing on your own builds.
+- **1-Wire** — device enumeration on your own bus.
+- **Web tools** — the browser-side companions: hex view, dump inspection,
+  and file utilities from the house catalog.

@@ -16,7 +16,7 @@ comes from, and whether it is live or a labeled stub.
   `chipFamily` and `parts[]`). The index of record is `firmware/README.md`
   in this repo.
 
-## The collections
+### The collections
 
 - **House (Muse Repo)** — Ant Pod Firmware (S3 + classic, live slots),
   ANT_3SP Packages (C5, stub), Anthony ASI Pod (S3, stub), Sensor Starter
@@ -31,6 +31,15 @@ comes from, and whether it is live or a labeled stub.
   (GPL family, EUPL-1.2, MIT) and recorded in the index. All stub until
   seated per each project's terms; GPL entries carry the
   corresponding-source offer.
+
+## Setup
+
+1. Find the package for your chip family and collection in
+   `firmware/README.md`, the index of record.
+2. Check the entry's license and live/stub status before choosing it. A
+   labeled stub has no seated binary and the flasher refuses it.
+3. Hand the chosen live package's manifest to the AntFlash Web Serial
+   protocol skill for flashing.
 
 ## Safety
 

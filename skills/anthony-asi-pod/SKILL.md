@@ -16,7 +16,12 @@ that can ask the house brain and act on the answer at the edge.
   build publishes. This skill covers the target spec and the seating
   checklist so the publish is a one-step event.
 
-## Target spec
+## Setup
+
+Setup completes at publish. Until the binary publishes, this section
+is the target the build seats against.
+
+### Target spec
 
 - Gateway client to Anthony ASI (chat completions + health endpoints),
   configured per seat.
@@ -25,7 +30,7 @@ that can ask the house brain and act on the answer at the edge.
 - House Wi-Fi join at first boot; tailnet seating per the ANT_3SP pattern
   where the build supports it.
 
-## Seating checklist (at publish)
+### Seating checklist (at publish)
 
 1. Binary built from the ESP32-ANT package and hash-recorded.
 2. Manifest stub flag removed only after the binary is seated with its

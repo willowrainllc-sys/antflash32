@@ -28,16 +28,6 @@ rig/cloud seat.
 3. The pod joins the house Wi-Fi and the tailnet as its own node
    (hostname `ant-3sp`), then registers with the Anthony ASI gateway.
 
-## What it carries
-
-- **Gateway client** — talks to the Anthony ASI gateway (chat completions
-  + health) so the pod can ask a brain and hear back.
-- **Its own control API** — status, say, and housekeeping endpoints the
-  brains reach it by.
-- **OTA receive / stage / relay** — receives a firmware image for a
-  sibling pod, stages it in PSRAM (one image at a time; a reboot clears
-  the stage by design), validates hash + task with a brain, then relays.
-
 ## Safety
 
 - The pod never originates fleet actions on its own initiative. Every
@@ -54,3 +44,13 @@ rig/cloud seat.
 - Sibling-pod status polling across the ESP32-ANT fleet.
 - Brain-validated relay of firmware images to sibling pods.
 - Status and say endpoints for the house brains.
+
+## What it carries
+
+- **Gateway client** — talks to the Anthony ASI gateway (chat completions
+  + health) so the pod can ask a brain and hear back.
+- **Its own control API** — status, say, and housekeeping endpoints the
+  brains reach it by.
+- **OTA receive / stage / relay** — receives a firmware image for a
+  sibling pod, stages it in PSRAM (one image at a time; a reboot clears
+  the stage by design), validates hash + task with a brain, then relays.

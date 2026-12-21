@@ -13,13 +13,11 @@ to be running.
 - Any ESP32-family board the flasher can connect to.
 - Inputs: a connected board, or a dump file captured from your own board.
 
-## Supported operations
+## Setup
 
-- **Read back** — dump the connected board's flash to a local file.
-- **Compare** — diff a dump against the manifest's parts for the claimed
-  package: matching regions, missing regions, unexpected content.
-- **Report** — a plain verdict: matches the manifest, differs (with the
-  regions named), or unreadable (with the reason).
+1. Connect the board over Web Serial (or open an existing dump file).
+2. Pick the manifest the board claims to run.
+3. Run the compare and read the verdict.
 
 ## Safety
 
@@ -30,8 +28,10 @@ to be running.
   password file: local storage only, never committed to this repo, never
   shared.
 
-## Setup
+## Supported operations
 
-1. Connect the board over Web Serial (or open an existing dump file).
-2. Pick the manifest the board claims to run.
-3. Run the compare and read the verdict.
+- **Read back** — dump the connected board's flash to a local file.
+- **Compare** — diff a dump against the manifest's parts for the claimed
+  package: matching regions, missing regions, unexpected content.
+- **Report** — a plain verdict: matches the manifest, differs (with the
+  regions named), or unreadable (with the reason).
