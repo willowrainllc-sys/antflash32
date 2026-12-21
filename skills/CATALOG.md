@@ -1,7 +1,7 @@
 # Skill Catalog
 
 
-13 active skills: four chip-family skills, two pod skills, two shared-protocol skills, two setup skills, one firmware-library skill, one bench-tool skill, and one read-only inspection skill.
+14 active skills: four chip-family skills, three pod and package skills, two shared-protocol skills, two setup skills, one firmware-library skill, one bench-tool skill, and one read-only inspection skill.
 
 Pick the skill that matches your board or pod — each one carries its chip compatibility, setup steps, safety notes, and the operations it supports.
 
@@ -40,6 +40,8 @@ Pick the skill that matches your board or pod — each one carries its chip comp
 - [ANT_3SP pod](ant-3sp-pod/SKILL.md) — the third-controller pod: ESP32-C5 node that senses, bridges, and relays for the house brains; executes only brain-validated tasks.
 
 - [Anthony ASI Pod](anthony-asi-pod/SKILL.md) — the S3 pod build that carries the Anthony ASI gateway client. Binary not yet published; skill covers the target spec and seating checklist.
+
+- [Sensor Starter Pack](sensor-starter-pack/SKILL.md) — the S3 sensor package in the house catalog. Stub: no binary seated yet; skill covers the target spec, seating checklist, and open questions for the team.
 
 - [Firmware library](firmware-library/SKILL.md) — the house firmware catalog: 79 manifests across house, bus-tool, and open-source collections, each with license and live/stub status.
 
